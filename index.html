@@ -4892,7 +4892,7 @@ function music(name){if(name===MZ.name&&MZ.tm)return;clearInterval(MZ.tm);MZ.tm=
  let t0=a.currentTime+.15,i=0,loop=0;const tick=()=>{const end=a.currentTime+.4;for(;;){if(i>=ev.length){i=0;loop++}const e=ev[i],t=t0+(loop*L+e[1])*sp;if(t>end)break;mzNote(a,e[0],Math.max(t,a.currentTime),e[2],e[3],sp);i++}};
  tick();MZ.tm=setInterval(tick,120)}
 function duck(on){VC.on=on;if(MZ.MG&&AC)MZ.MG.gain.setTargetAtTime(on?MZ.VOL*.3:MZ.VOL,AC.currentTime,.12)}
-const MUSG={cerca:'saltella',corpo:'saltella',conta:'saltella',memory:'saltella',talpa:'saltella',diff:'saltella',bolle:'saltella',colora:'dolce',disegna:'dolce',puzzle:'dolce'};
+const MUSG={fattoria:'saltella',casetta:'dolce',cucina:'allegra',cerca:'saltella',corpo:'saltella',conta:'saltella',memory:'saltella',talpa:'saltella',diff:'saltella',bolle:'saltella',colora:'dolce',disegna:'dolce',puzzle:'dolce'};
 function mzPause(){if(MZ.paused)return;MZ.paused=1;const n=MZ.name;vkill();music(null);MZ.wake=n;try{AC&&AC.suspend()}catch(e){}}
 function mzResume(){if(!MZ.paused)return;MZ.paused=0;try{AC&&AC.resume()}catch(e){}const n=MZ.wake;MZ.wake=null;MZ.name=null;if(n)music(n)}
 window.appPausa=mzPause;window.appRiprendi=mzResume;
@@ -5576,6 +5576,10 @@ $('#vce').onclick=()=>{ac();const L=voiceList();if(!L.length){toast('Nessun\'alt
 $('#snd').onclick=()=>{ST.mute=!ST.mute;try{localStorage.setItem('alice-mute',ST.mute?'1':'0')}catch(e){}sndIc();if(!ST.mute){ac();sfx.pop();MZ.name=null;music('allegra')}else{stopV();music(null)}};
 const musIc=()=>$('#mus').innerHTML=`<svg viewBox="0 0 24 24"><path d="M9 17V5l11-2v12" fill="none" stroke="${OUT}" stroke-width="2" stroke-linejoin="round"/><circle cx="6.5" cy="17.5" r="3" fill="#a77bdf" stroke="${OUT}" stroke-width="1.6"/><circle cx="17.5" cy="15.5" r="3" fill="#a77bdf" stroke="${OUT}" stroke-width="1.6"/>${ST.nomus?`<path d="M3 3l18 18" stroke="#ff5a5f" stroke-width="2.6" stroke-linecap="round"/>`:''}</svg>`;musIc();
 $('#mus').onclick=()=>{ST.nomus=!ST.nomus;try{localStorage.setItem('alice-nomus',ST.nomus?'1':'0')}catch(e){}musIc();ac();MZ.name=null;music(ST.nomus?null:'allegra')};
+/* musica subito all'apertura (la WebView permette l'audio senza tocco); se il tablet la blocca parte al primo tocco */
+ac();MZ.name=null;music('allegra');
+setTimeout(()=>{if(ST.scr==='home'&&!VC.cur)say(saluto()+' Tocca il bottone rosa!')},1300);
+document.addEventListener('pointerdown',()=>{ac();if(MZ.name&&!MZ.tm){const n=MZ.name;MZ.name=null;music(n)}},true);
 $('#play').onclick=()=>{ac();sfx.ok();say(isBday()?`Buon compleanno Alice! Oggi compi ${NW[age()]} anni! Andiamo a giocare!`:saluto()+' Andiamo a giocare! Scegli un gioco.');show('menu')};
 $('#toHome').onclick=()=>{sfx.pop();ST.tok++;stopV();show('home')};
 $('#back').onclick=()=>{sfx.pop();toMenu()};
